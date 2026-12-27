@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kampüs Yemekhane</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
+        label { display: inline-block; width: 140px; }
+        .sonuc { border: 1px solid #999; padding: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Kampüs Yemekhane</h1>
+<p>Günlük porsiyon tahmini</p>
+
+<form method="get" action="/">
+    <p>
+        <label>Gün:</label>
+        <select name="gun">
+            {% for g in gunler %}
+            <option value="{{ g }}" {% if g == gun %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        <label>Menü kategorisi:</label>
+        <select name="kategori">
+            {% for k in kategoriler %}
+            <option value="{{ k }}" {% if k == kategori %}selected{% endif %}>{{ k }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        <label>Sınav haftası:</label>
+        <select name="sinav">
+            <option value="0">Hayır</option>
+            <option value="1" {% if sinav == "1" %}selected{% endif %}>Evet</option>
+        </select>
+    </p>
+    <button type="submit">Tahmin et</button>
+</form>
+
+{% if porsiyon != "" %}
+<div class="sonuc">
+    <p>Tahmini porsiyon: <b>{{ porsiyon }}</b></p>
+    <p>Ortalama günlük tasarruf: <b>{{ gunluk }} TL</b></p>
+    <p>Dönemlik tasarruf: <b>{{ donemlik }} TL</b></p>
+</div>
+{% endif %}
+
+</body>
+</html>

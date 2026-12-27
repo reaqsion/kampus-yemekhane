@@ -1,0 +1,5 @@
+# web sayfasi icin gerekenler
+# veri_uret.py ve model_egit.py icin ayrica: pip install pandas
+Flask==3.1.3
+joblib==1.6.0
+scikit-learn==1.9.1
